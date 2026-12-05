@@ -132,13 +132,12 @@ jobs:
       - run: pnpm build
       - run: pnpm test
       - run: pnpm pack --dry-run
-      - name: Publish or stage connect-hono on npm
+      - name: Stage connect-hono on npm
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [ -n "$NPM_TOKEN" ]; then
-            TARBALL=$(pnpm pack --pack-destination "$RUNNER_TEMP" | tail -n 1)
-            NODE_AUTH_TOKEN="$NPM_TOKEN" npm publish "$TARBALL" --provenance --access public
+            NODE_AUTH_TOKEN="$NPM_TOKEN" pnpm dlx npm@11.15.0 stage publish --access public
           else
             pnpm dlx npm@11.15.0 stage publish --access public
           fi
