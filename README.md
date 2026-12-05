@@ -13,7 +13,7 @@ Hono and Web Fetch adapter for [ConnectRPC](https://connectrpc.com/).
 ## Installation
 
 ```sh
-pnpm add connect-hono @connectrpc/connect hono
+npm install connect-hono @connectrpc/connect hono
 ```
 
 If you only need the framework-agnostic Fetch handler (`connect-hono/fetch`), you do not need to install `hono`.
