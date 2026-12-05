@@ -1,0 +1,70 @@
+{
+  "name": "connect-hono",
+  "version": "0.1.0",
+  "description": "Hono and Web Fetch adapter for ConnectRPC",
+  "author": "Strange Computer (Marc Porciuncula)",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Protorip/connect-hono.git"
+  },
+  "homepage": "https://github.com/Protorip/connect-hono#readme",
+  "bugs": {
+    "url": "https://github.com/Protorip/connect-hono/issues"
+  },
+  "keywords": [
+    "connect",
+    "connectrpc",
+    "hono",
+    "protobuf",
+    "rpc",
+    "cloudflare-workers",
+    "fetch"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./fetch": {
+      "types": "./dist/fetch.d.ts",
+      "default": "./dist/fetch.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@connectrpc/connect": "^2.0.0",
+    "hono": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "hono": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@bufbuild/protobuf": "^2.11.0",
+    "@connectrpc/connect": "^2.1.1",
+    "@types/node": "^24.0.0",
+    "hono": "^4.7.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  },
+  "packageManager": "pnpm@12.8.1"
+}
