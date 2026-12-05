@@ -12,6 +12,7 @@ jobs:
   publish:
     name: Publish connect-hono
     runs-on: ubuntu-24.04
+    environment: npm-publish
     timeout-minutes: 10
     permissions:
       contents: read
