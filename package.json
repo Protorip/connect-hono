@@ -1,5 +1,5 @@
 {
-  "name": "connect-hono",
+  "name": "@protorip/connect-hono",
   "version": "0.1.0",
   "description": "Hono and Web Fetch adapter for ConnectRPC",
   "author": "Strange Computer (Marc Porciuncula)",
@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Protorip/connect-hono.git"
+    "url": "git+https://github.com/Protorip/connect-hono.git"
   },
   "homepage": "https://github.com/Protorip/connect-hono#readme",
   "bugs": {

@@ -1,6 +1,6 @@
-# Contributing to connect-hono
+# Contributing to @protorip/connect-hono
 
-`connect-hono` is an Apache-2.0 Hono and Web Fetch adapter for ConnectRPC.
+`@protorip/connect-hono` is an Apache-2.0 Hono and Web Fetch adapter for ConnectRPC.
 
 ## Development setup
 

@@ -93,7 +93,7 @@ jobs:
           fi
           if [[ "$RELEASE_PHASE" == finalize ]]; then
             if ! curl --fail --silent --show-error --retry 3 \
-              https://registry.npmjs.org/connect-hono/latest | \
+              https://registry.npmjs.org/@protorip%2fconnect-hono/latest | \
               jq -e --arg version "$RELEASE_VERSION" '.version == $version' > /dev/null; then
               echo "Approve $TAG on npm and verify it is the latest version before finalizing."
               exit 1
@@ -132,7 +132,7 @@ jobs:
       - run: pnpm build
       - run: pnpm test
       - run: pnpm pack --dry-run
-      - name: Stage connect-hono on npm
+      - name: Stage @protorip/connect-hono on npm
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
