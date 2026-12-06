@@ -1,22 +1,22 @@
-# connect-hono
+# @protorip/connect-hono
 
 Hono and Web Fetch adapter for [ConnectRPC](https://connectrpc.com/).
 
-`connect-hono` mounts a `@connectrpc/connect` `ConnectRouter` onto a [Hono](https://hono.dev/) application or any Web Fetch runtime (Cloudflare Workers, Deno, Bun, or Node.js) with typed `ContextValues` bridging, path prefix stripping, lazy router initialization, and optional request-body buffering.
+`@protorip/connect-hono` mounts a `@connectrpc/connect` `ConnectRouter` onto a [Hono](https://hono.dev/) application or any Web Fetch runtime (Cloudflare Workers, Deno, Bun, or Node.js) with typed `ContextValues` bridging, path prefix stripping, lazy router initialization, and optional request-body buffering.
 
 ## Requirements
 
 - `@connectrpc/connect` `^2.0.0`
-- `hono` `^4.0.0` (optional if you only import `connect-hono/fetch`)
+- `hono` `^4.0.0` (optional if you only import `@protorip/connect-hono/fetch`)
 - Node.js `>=20`, Cloudflare Workers, Bun, or Deno
 
 ## Installation
 
 ```sh
-npm install connect-hono @connectrpc/connect hono
+npm install @protorip/connect-hono @connectrpc/connect hono
 ```
 
-If you only need the framework-agnostic Fetch handler (`connect-hono/fetch`), you do not need to install `hono`.
+If you only need the framework-agnostic Fetch handler (`@protorip/connect-hono/fetch`), you do not need to install `hono`.
 
 ## Usage
 
@@ -33,7 +33,7 @@ import {
 } from "@connectrpc/connect";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { connectMiddleware, honoContextKey } from "connect-hono";
+import { connectMiddleware, honoContextKey } from "@protorip/connect-hono";
 import { ElizaService } from "./gen/eliza_pb.js";
 
 type AppEnv = {
@@ -87,7 +87,7 @@ When mounting Connect routes under a static or parameterized path, pass `request
 ```ts
 import { createConnectRouter } from "@connectrpc/connect";
 import { Hono } from "hono";
-import { connectMiddleware } from "connect-hono";
+import { connectMiddleware } from "@protorip/connect-hono";
 import { ElizaService } from "./gen/eliza_pb.js";
 
 const connectRouter = createConnectRouter().service(ElizaService, elizaService);
@@ -106,11 +106,11 @@ app.route("/tenants/:tenantId", tenantApp);
 
 ### Framework-agnostic Fetch handler
 
-Import `createConnectFetchHandler` from `connect-hono/fetch` when running directly on Cloudflare Workers, `Deno.serve`, `Bun.serve`, or `@hono/node-server` without Hono.
+Import `createConnectFetchHandler` from `@protorip/connect-hono/fetch` when running directly on Cloudflare Workers, `Deno.serve`, `Bun.serve`, or `@hono/node-server` without Hono.
 
 ```ts
 import { createConnectRouter } from "@connectrpc/connect";
-import { createConnectFetchHandler } from "connect-hono/fetch";
+import { createConnectFetchHandler } from "@protorip/connect-hono/fetch";
 import { ElizaService } from "./gen/eliza_pb.js";
 
 const connectRouter = createConnectRouter().service(ElizaService, elizaService);
@@ -137,9 +137,9 @@ Both `connectMiddleware(router, options?)` and `createConnectFetchHandler(router
 
 | Option              | Type                                                                                                                   | Default     | Description                                                                                                                                                                                                              |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `requestPathPrefix` | `string \| ((c: Context<E>) => string)` (`string` only for `connect-hono/fetch`)                                       | `""`        | Path prefix stripped before matching Connect handler paths. Trailing slashes are normalized.                                                                                                                             |
-| `bufferRequestBody` | `boolean`                                                                                                              | `false`     | Buffers non-`GET`/`HEAD` request bodies with `request.arrayBuffer()` before passing the request to Connect. Recommended on Cloudflare Workers and Wrangler to avoid body-drain errors on rejected or unimplemented RPCs. |
-| `contextValues`     | `(c: Context<E>) => ContextValues \| Promise<ContextValues>` (or `(request: Request) => ...` for `connect-hono/fetch`) | `undefined` | Builds Connect `ContextValues` per matched request. In Hono middleware, `honoContextKey` is attached automatically unless set explicitly.                                                                                |
+| `requestPathPrefix` | `string \| ((c: Context<E>) => string)` (`string` only for `@protorip/connect-hono/fetch`)                                       | `""`        | Path prefix stripped before matching Connect handler paths. Trailing slashes are normalized.                                                                                                                             |
+| `bufferRequestBody` | `boolean`                                                                                                                        | `false`     | Buffers non-`GET`/`HEAD` request bodies with `request.arrayBuffer()` before passing the request to Connect. Recommended on Cloudflare Workers and Wrangler to avoid body-drain errors on rejected or unimplemented RPCs. |
+| `contextValues`     | `(c: Context<E>) => ContextValues \| Promise<ContextValues>` (or `(request: Request) => ...` for `@protorip/connect-hono/fetch`) | `undefined` | Builds Connect `ContextValues` per matched request. In Hono middleware, `honoContextKey` is attached automatically unless set explicitly.                                                                                |
 
 ## License
 
